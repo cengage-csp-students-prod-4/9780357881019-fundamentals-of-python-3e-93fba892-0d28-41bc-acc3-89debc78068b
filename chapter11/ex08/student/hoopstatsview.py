@@ -5,6 +5,7 @@ The view for view and analyzing basketball player statistics.
 
 from breezypythongui import EasyFrame
 import pandas as pd
+import matplotlib.pyplot as plt
 
 class HoopStatsView(EasyFrame):
 
@@ -59,11 +60,21 @@ class HoopStatsView(EasyFrame):
          
     # Event-handling method
     def analyze(self):
-        """Updates the view with the results of analysis."""
+        """Updates the view with the results of analysis
+        and pops up a line plot of the selected column."""
         columnLabel = self.radioGroup.getSelectedButton()["text"]
         column = self.frame[columnLabel]
         self.meanFld.setNumber(column.mean())
         self.medianFld.setNumber(column.median())
         self.stdFld.setNumber(column.std())
+        self.plotColumn(columnLabel)
 
+    def plotColumn(self, columnLabel):
+        """Pops up a line plot of the selected column."""
+        plt.figure()
+        plt.plot(self.frame[columnLabel])
+        plt.ylabel(columnLabel)
+        plt.xlabel("Game")
+        plt.title(columnLabel + " by game")
+        plt.show(block=False)
     
